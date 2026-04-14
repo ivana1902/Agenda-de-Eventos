@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEMA 5 - Agenda de Eventos Inteligente</title>
+    <meta name="description" content="Agenda de eventos inteligente con CRUD, filtros, localStorage y exportación en PDF.">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">TEMA 5</p>
+                <h1>Agenda de Eventos Inteligente</h1>
+                <p>Gestiona tus actividades y eventos de forma ordenada y elegante.</p>
+            </div>
+            <div class="hero-detail" aria-hidden="true"></div>
+        </header>
+
+        <main class="content-grid">
+            <section class="panel panel-form">
+                <div class="panel-header">
+                    <div>
+                        <p class="section-label">Formulario</p>
+                        <h2>Nuevo evento</h2>
+                    </div>
+                </div>
+
+                <form id="eventForm" novalidate>
+                    <div class="field-group">
+                        <label for="title">Título</label>
+                        <input id="title" name="title" type="text" placeholder="Ej. Reunión con el cliente" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="date">Fecha</label>
+                        <input id="date" name="date" type="date" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="description">Descripción del evento</label>
+                        <textarea id="description" name="description" rows="6" placeholder="Describe el objetivo del evento." required minlength="10"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button id="submitButton" type="submit" class="button button-primary">Agregar evento</button>
+                        <button id="cancelEditButton" type="button" class="button button-secondary hidden">Cancelar edición</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel panel-events">
+                <div class="panel-header">
+                    <div>
+                        <p class="section-label">Filtros</p>
+                        <h2>Filtrar agenda</h2>
+                    </div>
+                    <button id="exportPdfButton" class="button button-primary">Exportar PDF</button>
+                </div>
+
+                <div class="filter-grid">
+                    <div class="field-group">
+                        <label for="filterFrom">Desde</label>
+                        <input id="filterFrom" type="date">
+                    </div>
+                    <div class="field-group">
+                        <label for="filterTo">Hasta</label>
+                        <input id="filterTo" type="date">
+                    </div>
+                </div>
+
+                <div class="list-summary">
+                    <p id="eventCount">No hay eventos cargados.</p>
+                </div>
+
+                <ul id="eventList" class="event-list" aria-live="polite"></ul>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
